@@ -4,43 +4,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reporte de Peligro - SST</title>
+
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #f4f4f4;
+            background: #e8f9ff; 
+            margin: 0;
+            padding: 0;
+        }
+
+        /* CONTENEDOR GENERAL */
+        .layout {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            gap: 20px;
             padding: 20px;
         }
+
+        /* IMÁGENES LATERALES */
+        .side-img {
+            width: 120px;
+            height: auto;
+            opacity: 0.9;
+        }
+
+        /* FORMULARIO */
         .container {
-            max-width: 450px;
+            width: 450px;
             background: white;
-            padding: 20px;
-            margin: auto;
-            border-radius: 12px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            border-radius: 14px;
+            border-top: 6px solid #00a7c4;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
         }
+
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            color: black;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            font-weight: 900;
+        }
+
+        h2 {
+            text-align: center;
+            color: #008fb3;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
         label {
             font-weight: bold;
-            margin-top: 10px;
             display: block;
+            margin-top: 12px;
         }
+
         input, select, textarea, button {
             width: 100%;
             padding: 10px;
             margin-top: 5px;
             border-radius: 6px;
-            border: 1px solid #ccc;
+            border: 2px solid #bfbfbf;
+            font-size: 14px;
         }
-        textarea {
-            resize: none;
+
+        .error {
+            border-color: red !important;
+            background: #ffe5e5;
         }
+
         button {
-            background: #1976d2;
+            margin-top: 15px;
+            background: #00a7c4;
             color: white;
             border: none;
-            cursor: pointer;
+            font-weight: bold;
         }
+
         button:hover {
-            background: #0d47a1;
+            background: #007a8c;
         }
 
         .whatsapp {
@@ -49,109 +94,137 @@
         .whatsapp:hover {
             background: #128C7E;
         }
+
+        #mensaje {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <h2>Reporte de Nuevo Peligro</h2>
+<div class="layout">
 
-    <form id="formulario">
+    <!-- IMAGEN IZQUIERDA -->
+    <img src="prodacito.jpg" class="side-img" alt="Imagen izquierda">
 
-        <label>Área o Proceso</label>
-        <input type="text" id="area" required>
+    <!-- FORMULARIO -->
+    <div class="container">
 
-        <label>Descripción del Peligro</label>
-        <textarea id="peligro" rows="3" required></textarea>
+        <h1>SSOMA</h1>
+        <h2>Reporte de Peligro Detectado</h2>
 
-        <label>Actividad Realizada</label>
-        <textarea id="actividad" rows="2" required></textarea>
+        <form id="formulario">
 
-        <label>Nivel Percibido de Riesgo</label>
-        <select id="nivel" required>
-            <option value="">Seleccione...</option>
-            <option value="Bajo">Bajo</option>
-            <option value="Medio">Medio</option>
-            <option value="Alto">Alto</option>
-        </select>
+            <label>Área o Proceso</label>
+            <input type="text" id="area">
 
-        <label>Nombre del Trabajador</label>
-        <input type="text" id="trabajador" required>
+            <label>Descripción del Peligro</label>
+            <textarea id="peligro" rows="3"></textarea>
 
-        <label>Fecha</label>
-        <input type="date" id="fecha" required>
+            <label>Actividad Realizada</label>
+            <textarea id="actividad" rows="2"></textarea>
 
-        <button type="button" onclick="enviarCorreo()">Enviar por Correo</button>
-        <button type="button" class="whatsapp" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
-    </form>
+            <label>Nivel Percibido de Riesgo</label>
+            <select id="nivel">
+                <option value="">Seleccione...</option>
+                <option value="Bajo">Bajo</option>
+                <option value="Medio">Medio</option>
+                <option value="Alto">Alto</option>
+            </select>
 
-    <p style="text-align:center; margin-top:15px; font-weight:bold;" id="mensaje"></p>
+            <label>Exposición al Peligro</label>
+            <select id="exposicion">
+                <option value="">Seleccione...</option>
+                <option value="Varias veces en su turno (todos los días)">Varias veces en su turno (todos los días)</option>
+                <option value="Algunas veces en su turno (3 veces por semana)">Algunas veces en su turno (3 veces por semana)</option>
+                <option value="Una vez al mes o algunas veces al año">Una vez al mes o algunas veces al año</option>
+            </select>
+
+            <label>Nombre del Trabajador</label>
+            <input type="text" id="trabajador">
+
+            <label>Fecha</label>
+            <input type="date" id="fecha">
+
+            <button type="button" onclick="enviarCorreo()">Enviar por Correo</button>
+            <button type="button" class="whatsapp" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+
+        </form>
+
+        <p id="mensaje"></p>
+    </div>
+
+    <!-- IMAGEN DERECHA -->
+    <img src="celular.jpg" class="side-img" alt="Imagen derecha">
+
 </div>
 
 <script>
 function validarCampos() {
-    const campos = ["area", "peligro", "actividad", "nivel", "trabajador", "fecha"];
-    for (let id of campos) {
-        if (!document.getElementById(id).value.trim()) return false;
-    }
-    return true;
+    const campos = ["area","peligro","actividad","nivel","exposicion","trabajador","fecha"];
+    let valid = true;
+
+    campos.forEach(id => {
+        const campo = document.getElementById(id);
+        if (!campo.value.trim()) {
+            campo.classList.add("error");
+            valid = false;
+        } else {
+            campo.classList.remove("error");
+        }
+    });
+
+    return valid;
 }
 
 function obtenerTexto() {
-    const area = document.getElementById("area").value;
-    const peligro = document.getElementById("peligro").value;
-    const actividad = document.getElementById("actividad").value;
-    const nivel = document.getElementById("nivel").value;
-    const trabajador = document.getElementById("trabajador").value;
-    const fecha = document.getElementById("fecha").value;
-
     return (
-        `Área/Proceso: ${area}\n` +
-        `Descripción del Peligro: ${peligro}\n` +
-        `Actividad Realizada: ${actividad}\n` +
-        `Nivel de Riesgo: ${nivel}\n` +
-        `Trabajador: ${trabajador}\n` +
-        `Fecha: ${fecha}\n\n` +
+        `Área/Proceso: ${area.value}\n` +
+        `Descripción del Peligro: ${peligro.value}\n` +
+        `Actividad Realizada: ${actividad.value}\n` +
+        `Nivel de Riesgo: ${nivel.value}\n` +
+        `Exposición al Peligro: ${exposicion.value}\n` +
+        `Trabajador: ${trabajador.value}\n` +
+        `Fecha: ${fecha.value}\n\n` +
         `Recuerde adjuntar la FOTO del peligro.`
     );
 }
 
 function enviarCorreo() {
     if (!validarCampos()) {
-        document.getElementById("mensaje").innerHTML = "Completa todos los campos.";
-        document.getElementById("mensaje").style.color = "red";
+        mensaje.textContent = "Completa todos los campos.";
+        mensaje.style.color = "red";
         return;
     }
 
     const asunto = "Nuevo Peligro Reportado - SST";
     const cuerpo = obtenerTexto();
-
     const correo = "johan.feliz@prodac.pe";
 
     window.location.href =
         `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
 
-    document.getElementById("mensaje").style.color = "green";
-    document.getElementById("mensaje").innerHTML =
-        "Se abrió Outlook. Adjunta la foto y envíalo.";
+    mensaje.textContent = "Se abrió Outlook. Adjunta la foto y envíalo.";
+    mensaje.style.color = "green";
 }
 
 function enviarWhatsApp() {
     if (!validarCampos()) {
-        document.getElementById("mensaje").innerHTML = "Completa todos los campos.";
-        document.getElementById("mensaje").style.color = "red";
+        mensaje.textContent = "Completa todos los campos.";
+        mensaje.style.color = "red";
         return;
     }
 
-    const texto = obtenerTexto();
-    const numero = "51940133245"; // WhatsApp sin espacios
+    const numero = "51940133245";
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(obtenerTexto())}`;
 
-    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
     window.open(url, "_blank");
 
-    document.getElementById("mensaje").style.color = "green";
-    document.getElementById("mensaje").innerHTML =
-        "Se abrió WhatsApp. Envía el reporte.";
+    mensaje.textContent = "Se abrió WhatsApp. Envía el reporte.";
+    mensaje.style.color = "green";
 }
 </script>
 
