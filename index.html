@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Peligro - SST</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            max-width: 450px;
+            background: white;
+            padding: 20px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        input, select, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        textarea {
+            resize: none;
+        }
+        button {
+            background: #1976d2;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0d47a1;
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+        .whatsapp:hover {
+            background: #128C7E;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Reporte de Nuevo Peligro</h2>
+
+    <form id="formulario">
+
+        <label>Área o Proceso</label>
+        <input type="text" id="area" required>
+
+        <label>Descripción del Peligro</label>
+        <textarea id="peligro" rows="3" required></textarea>
+
+        <label>Actividad Realizada</label>
+        <textarea id="actividad" rows="2" required></textarea>
+
+        <label>Nivel Percibido de Riesgo</label>
+        <select id="nivel" required>
+            <option value="">Seleccione...</option>
+            <option value="Bajo">Bajo</option>
+            <option value="Medio">Medio</option>
+            <option value="Alto">Alto</option>
+        </select>
+
+        <label>Nombre del Trabajador</label>
+        <input type="text" id="trabajador" required>
+
+        <label>Fecha</label>
+        <input type="date" id="fecha" required>
+
+        <button type="button" onclick="enviarCorreo()">Enviar por Correo</button>
+        <button type="button" class="whatsapp" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+    </form>
+
+    <p style="text-align:center; margin-top:15px; font-weight:bold;" id="mensaje"></p>
+</div>
+
+<script>
+function validarCampos() {
+    const campos = ["area", "peligro", "actividad", "nivel", "trabajador", "fecha"];
+    for (let id of campos) {
+        if (!document.getElementById(id).value.trim()) return false;
+    }
+    return true;
+}
+
+function obtenerTexto() {
+    const area = document.getElementById("area").value;
+    const peligro = document.getElementById("peligro").value;
+    const actividad = document.getElementById("actividad").value;
+    const nivel = document.getElementById("nivel").value;
+    const trabajador = document.getElementById("trabajador").value;
+    const fecha = document.getElementById("fecha").value;
+
+    return (
+        `Área/Proceso: ${area}\n` +
+        `Descripción del Peligro: ${peligro}\n` +
+        `Actividad Realizada: ${actividad}\n` +
+        `Nivel de Riesgo: ${nivel}\n` +
+        `Trabajador: ${trabajador}\n` +
+        `Fecha: ${fecha}\n\n` +
+        `Recuerde adjuntar la FOTO del peligro.`
+    );
+}
+
+function enviarCorreo() {
+    if (!validarCampos()) {
+        document.getElementById("mensaje").innerHTML = "Completa todos los campos.";
+        document.getElementById("mensaje").style.color = "red";
+        return;
+    }
+
+    const asunto = "Nuevo Peligro Reportado - SST";
+    const cuerpo = obtenerTexto();
+
+    const correo = "johan.feliz@prodac.pe";
+
+    window.location.href =
+        `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+
+    document.getElementById("mensaje").style.color = "green";
+    document.getElementById("mensaje").innerHTML =
+        "Se abrió Outlook. Adjunta la foto y envíalo.";
+}
+
+function enviarWhatsApp() {
+    if (!validarCampos()) {
+        document.getElementById("mensaje").innerHTML = "Completa todos los campos.";
+        document.getElementById("mensaje").style.color = "red";
+        return;
+    }
+
+    const texto = obtenerTexto();
+    const numero = "51940133245"; // WhatsApp sin espacios
+
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+    window.open(url, "_blank");
+
+    document.getElementById("mensaje").style.color = "green";
+    document.getElementById("mensaje").innerHTML =
+        "Se abrió WhatsApp. Envía el reporte.";
+}
+</script>
+
+</body>
+</html>
